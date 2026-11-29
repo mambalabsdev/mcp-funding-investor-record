@@ -66,6 +66,7 @@ Get your token at https://console.apify.com/account/integrations, paste it in, a
 ## Inputs
 
 - `company_domain` (optional): bare company domain, for example `notion.com`. Used to derive a company name when none is given, and carried on the row as the join key.
+- `companies` (optional): One company per line: a domain (gymshark.com), or a domain, a comma, and the company name (gymshark.com, Gymshark). Each line is one company in the run. When this list is set it replaces Company Domain and Company Name.
 - `company_name` (optional but strongly recommended): every source here is searched by name rather than by domain, and the name is what the entity gate compares a filing against. A wrong or missing name is the largest source of wrong rows.
 - `sources` (optional): which sources to query. One of `all`, `regulatory`, `sec_only`, `uk_only` or `press_only`. Regulatory sources are filings and are authoritative; press is the most recent and least verified. Choose `regulatory` when a number has to be defensible and `all` when recency matters more.
 - `lookbackMonths` (optional): how far back to consider a filing. One of `12`, `24`, `36`, `60` or `120`, with 36 months the default. A Form D from six years ago is a real filing and usually not a current signal, and this is where you say which you mean.

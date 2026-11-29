@@ -224,6 +224,7 @@ server.registerTool(
       openWorldHint: true,
     },
     inputSchema: {
+      companies: z.array(z.string()).optional().describe("One company per line: a domain (gymshark.com), or a domain, a comma, and the company name (gymshark.com, Gymshark). Each line is one company in the run. When this list is set it replaces Company Domain and Company Name."),
       max_charge_usd: z.number().min(0).optional().describe("Optional. The run stops before any charge that would take this run past this amount, delivers every company row already charged, and processes no more companies. Leave empty to rely only on the maximum cost per run set in Apify, which the actor also honors."),
       company_domain: z.string()
         .optional()
@@ -248,11 +249,12 @@ server.registerTool(
         .describe("When false (default) a successful lookup is cached for seven days and reused, which costs you nothing on a repeated run. Set true to force a fresh fetch."),
     },
   },
-  async ({ company_domain, company_name, sources, lookbackMonths, minAmountUsd, companiesHouseApiKey, skipCache, max_charge_usd }) => {
+  async ({ company_domain, company_name, sources, lookbackMonths, minAmountUsd, companiesHouseApiKey, skipCache, max_charge_usd, companies }) => {
     return runActor(
       "OFS4Mt1gyYNtGfUbE",
       "Funding Record from SEC and Companies House",
       compact({
+        companies,
         max_charge_usd,
         company_domain,
         company_name,
