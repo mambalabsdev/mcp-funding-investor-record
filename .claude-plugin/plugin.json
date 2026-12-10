@@ -1,0 +1,49 @@
+{
+  "name": "mamba-funding-investor-record",
+  "displayName": "Funding Record from SEC and Companies House",
+  "version": "1.2.2",
+  "description": "MCP server for the Mamba Labs Funding Record from SEC and Companies House actor on Apify. Get a company funding record from SEC Form D, Companies House and press, each labelled.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/funding-investor-record",
+  "repository": "https://github.com/mambalabsdev/mcp-funding-investor-record",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "funding",
+    "sec-edgar",
+    "companies-house",
+    "form-d",
+    "investment",
+    "apify",
+    "clay"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/funding-investor-record",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-funding-investor-record/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-funding-investor-record": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-funding-investor-record@1.2.2"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
