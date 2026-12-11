@@ -90,6 +90,8 @@ The tool returns the actor's flat JSON row for the company, with 32 snake_case f
   "source_of_record": "multiple",
   "form_d_filed": true,
   "form_d_date": "2026-06-01",
+  "days_since_form_d": 42,
+  "form_d_filing_count": 2,
   "form_d_entity_name": "WU Anthropic LP",
   "form_d_entity_match": "exact",
   "form_d_accession": "0002109576-26-000001",
@@ -114,6 +116,7 @@ The tool returns the actor's flat JSON row for the company, with 32 snake_case f
 ## Features
 
 - SEC Form D filings, returned with the accession number
+- Days since the newest exact match Form D and the count of exact match Form D filings in the lookback window
 - UK Companies House registration details, with your own key
 - Press coverage labeled as press and never merged with a filing
 - Primary sources only, not a resold database
